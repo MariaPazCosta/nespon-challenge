@@ -1,0 +1,53 @@
+<template>
+    <lightning-card  title={cardTitle} icon-name="standard:account">
+        <div class="slds-p-horizontal_medium slds-p-bottom_small slds-grid slds-gutters">
+            <div class="slds-col">
+                <lightning-input
+                    type="search"
+                    label="Filtrar por Nombre"
+                    value={nameFilter}
+                    disabled={disabled}
+                    onchange={handleNameFilterChange}>
+                </lightning-input>
+            </div>
+            <div class="slds-col">
+                <lightning-input
+                    type="search"
+                    label="Filtrar por Teléfono"
+                    value={phoneFilter}
+                    disabled={disabled}
+                    onchange={handlePhoneFilterChange}>
+                </lightning-input>
+            </div>
+        </div>
+        <div class={tableWrapperClass}>
+            <lightning-datatable
+                key-field="Id"
+                data={pagedAccounts}
+                columns={columns}
+                sorted-by={sortedBy}
+                sorted-direction={sortedDirection}
+                onsort={handleSort}
+                onrowselection={handleRowSelection}>
+            </lightning-datatable>
+        </div>
+        <div class="slds-grid slds-grid_align-center slds-p-top_small slds-p-bottom_medium">
+            <lightning-button
+                label="Anterior"
+                icon-name="utility:chevronleft"
+                onclick={handlePreviousPage}
+                disabled={previousDisabled}
+                class="slds-m-right_small">
+            </lightning-button>
+            <span class="slds-align-middle slds-p-horizontal_small">{paginationSummary}</span>
+            <lightning-button
+                label="Siguiente"
+                icon-name="utility:chevronright"
+                icon-position="right"
+                onclick={handleNextPage}
+                disabled={nextDisabled}
+                class="slds-m-left_small">
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

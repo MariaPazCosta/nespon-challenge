@@ -1,0 +1,57 @@
+<template>
+    <lightning-card icon-name="standard:account">
+        <div slot="title">
+            <h1 class="page-title">Nespon Challenge — Niveles de Cuenta</h1>
+            <p class="page-subtitle">Administrá y actualizá el nivel de tus cuentas, filtrando, ordenando y paginando los resultados.</p>
+        </div>
+        <div class="slds-p-around_medium">
+
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-p-vertical_medium">
+                <div class="slds-size_1-of-3">
+                    <lightning-input
+                        type="search"
+                        label="Filtrar por Propietario"
+                        value={ownerFilter}
+                        disabled={isUpdating}
+                        onchange={handleOwnerFilterChange}>
+                    </lightning-input>
+                </div>
+                <lightning-button variant="brand" label="Actualizar Nivel de Cuenta" title="Presioná para actualizar el nivel de las cuentas seleccionadas" onclick={handleClick} disabled={isUpdating}></lightning-button>
+            </div>
+
+
+            <c-accounts-table level="Level 1" owner-filter={debouncedOwnerFilter} disabled={isUpdating}></c-accounts-table>
+
+
+            <c-accounts-table level="Level 2" owner-filter={debouncedOwnerFilter} disabled={isUpdating}></c-accounts-table>
+        </div>
+    </lightning-card>
+    <template lwc:if={showModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title">Confirmar actualización de nivel</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template lwc:if={isUpdating}>
+                        <lightning-spinner alternative-text="Actualizando..."></lightning-spinner>
+                    </template>
+
+                    <p>Estas cuentas cambiarán de nivel:</p>
+                    <ul class="slds-list_dotted slds-m-top_small">
+                        <template for:each={accountsToUpdate} for:item="acc">
+                            <li key={acc.Id}>{acc.Name} — {acc.Level__c}</li>
+                        </template>
+                    </ul>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleCancel} disabled={isUpdating}>Cancelar</button>
+                    <button class="slds-button slds-button_brand" onclick={handleConfirm} disabled={isUpdating}>Confirmar</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

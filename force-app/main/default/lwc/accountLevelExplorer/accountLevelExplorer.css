@@ -1,0 +1,10 @@
+.page-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.page-subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+}
